@@ -1,5 +1,98 @@
 # Unified Multimodal Dataset Exploration and Visualization Platform
 
+Start with the [MOSAIC product plan](doc/README.md), [proposed releases](doc/releases/README.md) and [current work](doc/agent/current_phase.md). Contributors and agents can find the [working rules here](AGENTS.md).
+
+## Run the local explorer
+
+MOSAIC connects charts, rows, text and pictures across fourteen reviewed public dataset pages, including [plain text](doc/releases/01_inspection/plain_text.md), [JSON Lines](doc/releases/01_inspection/jsonl.md) and [Parquet](doc/releases/01_inspection/parquet.md). [Open MOSAIC locally](http://127.0.0.1:8101/open) to paste a public dataset link or browse the catalogue. The original B01 support requests remain available as an offline example. No accounts, database or provider credentials are needed. The live reader needs Windows or Linux for its memory limit.
+
+Use Python 3.12 with uv, Node.js 24 and npm. From the repository root in PowerShell, run these commands on first setup or after a dependency change.
+
+```powershell
+uv sync --locked --python 3.12
+npm.cmd --prefix web ci
+npm.cmd --prefix web run build
+```
+
+Start the local application with the following command.
+
+```powershell
+.\.venv\Scripts\python.exe manage.py runserver 127.0.0.1:8101 --noreload
+```
+
+Open [MOSAIC locally](http://127.0.0.1:8101/). The home page opens the training example. Select **Missing** to inspect seven requests. Open the third preview row for its two screenshots. Try the **Images** tab and switch the split to **Test** to see withheld labels. Use **Close dataset** to clear the current exploration. Stop the server with Ctrl+C.
+
+### Try real datasets
+
+Choose from **Datasets**, paste an original URL, or open a local prefix link. [Automatic previews](doc/releases/01_inspection/automatic_previews.md) work outside the catalogue on eligible CSV, TSV, JSON Lines, plain-text and Parquet files. MOSAIC checks public access, the current edition, reported license and file details. A complete list with one eligible record file opens it automatically. With several options or a partial list, select **Preview** beside a file.
+
+Try [Iris on Hugging Face](http://127.0.0.1:8101/huggingface.co/datasets/scikit-learn/iris) or [Iris on Kaggle](http://127.0.0.1:8101/www.kaggle.com/datasets/uciml/iris) for the same records and charts. For a large file, open [US flights](http://127.0.0.1:8101/www.kaggle.com/datasets/samuelpombourcq/us-flight-delays-and-cancellations-2025-2026) and choose `flights.parquet`. The new path accepts CC0 and CC BY 4.0 under limited conditions. [IMDb](http://127.0.0.1:8101/huggingface.co/datasets/stanfordnlp/imdb) shows how a file overview works when permission is unclear.
+
+[ZIP and GZIP previews](doc/releases/01_inspection/compressed_previews.md) support CSV, TSV, JSONL, NDJSON and plain text. Try [Kaggle Shakespeare](http://127.0.0.1:8101/www.kaggle.com/datasets/guslovesmath/shakespeare-plays-dataset) for a CSV delivered as ZIP or [Hugging Face arXiv abstracts](http://127.0.0.1:8101/huggingface.co/datasets/gfissore/arxiv-abstracts-2021) for JSONL in GZIP. **Transfer details** separates the archive sample, ZIP headers, provider metadata and bytes expanded in memory.
+
+[Browse multi-file ZIP archives](doc/releases/01_inspection/archive_exploration.md) to search paths, compare file sizes and preview one supported text file at a time. On [Hugging Face Census](http://127.0.0.1:8101/huggingface.co/datasets/DataDock/census.gov-acs), find `acsdt1y2018.zip`, select **Preview** and search inside for `b00001.dat`. On [Kaggle US flights](http://127.0.0.1:8101/www.kaggle.com/datasets/samuelpombourcq/us-flight-delays-and-cancellations-2025-2026), choose **Browse dataset ZIP** and preview `daily_airport_stats.csv`. Use **Browse ZIP contents** to switch files.
+
+[Image and multimodal previews](doc/releases/01_inspection/image_previews.md) work with eligible JPEG, PNG and WebP files. Try [JPEG variants on Hugging Face](http://127.0.0.1:8101/huggingface.co/datasets/Toolster/jpeg-variants-test-images) or choose **Preview** beside `manifest.csv` in [Paired Lighting Shapes on Kaggle](http://127.0.0.1:8101/www.kaggle.com/datasets/meahadihasan/paired-lighting-shapes). Select a picture to inspect its record. For a gallery, use **Preview images** on [Geometric Shapes](http://127.0.0.1:8101/www.kaggle.com/datasets/reevald/geometric-shapes-mathematics). MOSAIC may read up to 12 whole image files of at most 600 KiB each within the shared 10 MiB and 10 second limits.
+
+The server checks the listed edition before requesting samples. It has no full-download fallback. Please use public URLs without credentials, query parameters or fragments.
+
+| Original dataset address | Local preview | Selection to try |
+| --- | --- | --- |
+| `https://huggingface.co/datasets/roneneldan/TinyStories` | [TinyStories V2](http://127.0.0.1:8101/huggingface.co/datasets/roneneldan/TinyStories) | Choose **Blank** and select a line number to inspect whitespace |
+| `https://www.kaggle.com/datasets/ffatty/plain-text-wikipedia-simpleenglish` | [Simple English Wikipedia](http://127.0.0.1:8101/www.kaggle.com/datasets/ffatty/plain-text-wikipedia-simpleenglish) | Switch from **Read** to **Table** and sort by character count |
+| `https://huggingface.co/datasets/Arimancy/bts-flights-weather` | [Flights and weather on Hugging Face](http://127.0.0.1:8101/huggingface.co/datasets/Arimancy/bts-flights-weather) | Choose **Edit sample** to change Parquet columns and rows |
+| `https://www.kaggle.com/datasets/arimancy/observed-weather-us-flights` | [Flights and weather on Kaggle](http://127.0.0.1:8101/www.kaggle.com/datasets/arimancy/observed-weather-us-flights) | Switch to `airport_hourly_weather.parquet` and compare temperatures |
+| `https://huggingface.co/datasets/nvidia/Nemotron-Math-Proofs-v1` | [Nemotron Math Proofs](http://127.0.0.1:8101/huggingface.co/datasets/nvidia/Nemotron-Math-Proofs-v1) | Inspect `sft_line_number` and filter by Null in the JSONL preview |
+| `https://www.kaggle.com/datasets/archlegend/udm-l3-mss` | [UltraData Math L3 MSS](http://127.0.0.1:8101/www.kaggle.com/datasets/archlegend/udm-l3-mss) | Pick a text length and expand `metadata` in a JSONL record |
+| `https://huggingface.co/datasets/SIH/palmer-penguins` | [Palmer Penguins](http://127.0.0.1:8101/huggingface.co/datasets/SIH/palmer-penguins) | Filter by sex and missing bill length |
+| `https://huggingface.co/datasets/amirali1985/synthetic-shapes-3x6x7` | [Synthetic Shapes](http://127.0.0.1:8101/huggingface.co/datasets/amirali1985/synthetic-shapes-3x6x7) | Select a text length and compare pictures with their descriptions |
+| `https://www.kaggle.com/datasets/ihelon/prompt2image` | [Prompt2Image](http://127.0.0.1:8101/www.kaggle.com/datasets/ihelon/prompt2image) | Open a generated picture and its original prompt |
+| `https://huggingface.co/datasets/HuggingFaceTB/cosmopedia` | [Cosmopedia](http://127.0.0.1:8101/huggingface.co/datasets/HuggingFaceTB/cosmopedia) | `auto_math_text/train` |
+| `https://www.kaggle.com/datasets/usdot/flight-delays` | [US flights](http://127.0.0.1:8101/www.kaggle.com/datasets/usdot/flight-delays) | `flights.csv` opens automatically |
+| `https://huggingface.co/datasets/zalando-datasets/fashion_mnist` | [Fashion-MNIST on Hugging Face](http://127.0.0.1:8101/huggingface.co/datasets/zalando-datasets/fashion_mnist) | `fashion_mnist/train` |
+| `https://www.kaggle.com/datasets/zalando-research/fashionmnist` | [Fashion-MNIST on Kaggle](http://127.0.0.1:8101/www.kaggle.com/datasets/zalando-research/fashionmnist) | `fashion-mnist_train.csv` |
+| `https://www.kaggle.com/datasets/nicapotato/womens-ecommerce-clothing-reviews` | [Clothing reviews](http://127.0.0.1:8101/www.kaggle.com/datasets/nicapotato/womens-ecommerce-clothing-reviews) | Review text opens automatically |
+
+Each tile counts one preview row. Select a category and a range to narrow the table and gallery together. The charts retain the original preview counts. See the [B03 examples and measurements](doc/releases/01_inspection/connected_views.md) for coverage and limits. The Kaggle prompt sample reads a portion of its index and the matching individual pictures.
+
+For [plain text](doc/releases/01_inspection/plain_text.md), MOSAIC reads up to the first 64 KiB and shows up to 100 complete UTF-8 lines. The preview keeps blank lines and original line numbers. The charts describe the visible sample.
+
+For [Parquet](doc/releases/01_inspection/parquet.md), both sites open the same 1.18 GB flight file. Select **Edit sample** to choose one to four columns and up to 100 consecutive rows. MOSAIC reads the file index and the selected columns in the relevant groups of rows. **Transfer details** shows what each part cost in bytes. US Flights Joined to Observed Airport Weather by Arimancy LLC is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+For [JSON Lines (JSONL)](doc/releases/01_inspection/jsonl.md), each file line contains one record. MOSAIC requests the first 256 KiB and shows up to 100 complete lines. A line cut off at the end is left out. The filters describe only the preview.
+
+**Transfer details** shows the number of bytes read from the provider for the latest request. When the reader must choose a file or split, the first request for the list is separate. The [live results](doc/releases/01_inspection/live_results.md) include both. The retail dataset is available as [metadata only](http://127.0.0.1:8101/huggingface.co/datasets/habibCSEBRUR/retail-product-vision-200gb) because the rights to display its images remain uncertain.
+
+### Reopen a specific version
+
+Select **Copy version link** on a live preview. Paste that address into MOSAIC or put the local prefix before the provider name. The edition stays fixed when switching parts. Choose a file or split again when reopening. The link omits filters, row ranges, selected columns and results.
+
+Try [Hugging Face Fashion-MNIST at revision 531be5e2](http://127.0.0.1:8101/huggingface.co/datasets/zalando-datasets/fashion_mnist/tree/531be5e2ccc9dba0c201ad3ae567a4f3d16ecdd2) or [Kaggle Fashion-MNIST version 4](http://127.0.0.1:8101/www.kaggle.com/datasets/zalando-research/fashionmnist/versions/4). Only the [reviewed versions](doc/product/journeys/dataset_links.md) can open. MOSAIC stops if it cannot verify the requested edition.
+
+### Try the local examples
+
+Use these invented addresses to try the same URL methods without network access. Choose a split when prompted.
+
+| Example URL to paste | Local prefix |
+| --- | --- |
+| `https://huggingface.co/datasets/mosaic-demo/support-topics` | [Hugging Face example](http://127.0.0.1:8101/huggingface.co/datasets/mosaic-demo/support-topics) |
+| `https://www.kaggle.com/datasets/mosaic-demo/support-topics` | [Kaggle example](http://127.0.0.1:8101/www.kaggle.com/datasets/mosaic-demo/support-topics) |
+
+Rebuild the interface after editing `web/src`. For live frontend editing, run Django on port 8000 and start `npm.cmd --prefix web run dev` in a second terminal. Open the address printed by Vite.
+
+### Verify the explorer
+
+The browser checks use the built interface and installed Chrome. They can start the local server if port 8101 is free. To use installed Edge instead, set `$env:MOSAIC_BROWSER = "msedge"` in PowerShell.
+
+```powershell
+.\.venv\Scripts\python.exe manage.py test mosaic
+npm.cmd --prefix web test
+```
+
+Run `.\.venv\Scripts\python.exe -m mosaic.live.check --compressed` to verify the compressed examples. Use `--archives` to check both multi-file ZIP directories and switch between tables. Use `.\.venv\Scripts\python.exe -m mosaic.live.check --images` for galleries and linked records on both providers. To repeat the other live checks outside the catalogue, run `.\.venv\Scripts\python.exe -m mosaic.live.check --automatic`. This includes a comparison of Iris across both providers.
+
+For a separate, optional network check of the reviewed editions, run `.\.venv\Scripts\python.exe -m mosaic.live.check`. It reports counts, sizes and timings without printing record contents. Use `--plain-text` for the two text files or `--plain-text --editions` to check their version links. Use `--parquet` to compare the flight and weather files across providers or `--parquet --editions` to compare version links. Use `--jsonl` for the two large JSON Lines files or `--jsonl --editions` to compare them with their exact versions. Use `--editions` alone to compare the Fashion-MNIST samples from the dataset pages and the [specific edition links](doc/releases/01_inspection/source_review.md). The [build plan](doc/releases/01_inspection/build_plan.md) tracks the remaining work.
+
 ## Project Vision and Description
 
 The objective of this project is to develop a unified, intelligent, and highly interactive platform for discovering, exploring, analyzing, visualizing, and comparing machine-learning datasets from multiple sources across the internet. Currently, datasets are distributed across numerous platforms and repositories such as Hugging Face, Kaggle, OpenML, GitHub, academic research repositories, and various domain-specific data portals, each offering its own dataset exploration interfaces, visualization capabilities, metadata structures, and analytical tools. Although these platforms provide valuable functionality, users often need to navigate between different websites and specialized tools to understand a dataset comprehensively, inspect its contents, evaluate its characteristics, and identify related datasets or existing research. The vision of this project is to bring these capabilities together into a single, centralized environment that provides a consistent and comprehensive dataset exploration experience, irrespective of where the original dataset is hosted or what type of data it contains. Users should be able to search for datasets across supported repositories, provide a dataset URL, or select a dataset directly from the platform, after which the application automatically retrieves its metadata, schema, available files, configurations, splits, versions, descriptions, and representative samples, and presents them through a unified interface. A major objective is to develop a universal, modality-aware visualization engine capable of identifying the underlying structure and characteristics of different datasets and automatically generating relevant interactive visualizations and analytical reports. The platform aims to support a broad range of data modalities, including structured and tabular data, natural language and textual corpora, images, audio, speech, video, time-series data, geospatial information, graph-structured data, 3D data, and multimodal datasets that combine multiple forms of information. For tabular datasets, this could include comprehensive statistical summaries, feature distributions, histograms, density plots, box plots, violin plots, scatter plots, correlation matrices, missing-value analysis, outlier detection, class distributions, feature relationships, and dimensionality-reduction visualizations. For image datasets, the platform could provide interactive sample galleries, class-wise image distributions, resolution and aspect-ratio analysis, annotation and bounding-box visualizations, image similarity exploration, embedding projections, clustering, and visual inspection of representative samples. For text datasets, it could offer document previews, token and sequence-length distributions, vocabulary analysis, language identification, semantic similarity, topic distributions, embedding visualizations, and clustering of documents based on their semantic content. Audio and speech datasets could be explored through waveform visualizations, spectrograms, frequency analysis, duration distributions, sample-rate information, transcript inspection, and speaker-level analysis, while video datasets could provide frame extraction, temporal exploration, scene distributions, duration analysis, and visual representations of motion and content. Similarly, time-series datasets could support temporal trends, seasonality, autocorrelation, anomaly visualization, and multivariate relationships; geospatial datasets could be explored through interactive maps and spatial distributions; graph datasets could be represented through network structures and connectivity analysis; and 3D datasets could support interactive point-cloud, geometry, and spatial visualizations. Beyond individual dataset exploration, an important aspect of the platform will be the ability to compare datasets across different repositories and identify similarities, differences, overlaps, and relationships between them. Users should be able to compare dataset schemas, feature distributions, sample characteristics, class proportions, data quality, metadata, versions, and other relevant properties, as well as investigate whether datasets are duplicates, different versions of the same source, subsets, transformed derivatives, or independently collected datasets addressing similar machine-learning tasks. The platform also aims to develop a dataset relationship and discovery layer that connects datasets with related machine-learning models, research papers, benchmarks, GitHub repositories, Kaggle notebooks, experiments, and other resources that make use of or are associated with the data. This would allow users to move beyond simply inspecting individual datasets and instead explore the broader machine-learning ecosystem surrounding them. Another important direction is to incorporate intelligent analytical capabilities using machine-learning models, deep-learning techniques, embeddings, and large language models to assist with dataset understanding, semantic search, similarity detection, clustering, anomaly identification, automated profiling, and natural-language querying. Users should eventually be able to ask questions about a dataset, request comparisons, discover suitable datasets for a particular machine-learning task, identify potential data-quality issues, and obtain explanations grounded in the actual dataset contents and computed statistics. The platform will also aim to support dataset version exploration, historical comparisons, change detection, provenance tracking, and continuous monitoring, allowing users to understand how datasets evolve and whether changes in their contents or distributions could affect downstream machine-learning workflows. Rather than functioning merely as a collection of existing dataset viewers, the long-term goal is to develop a common visualization and intelligence layer that brings together the most useful exploration, analytical, and visualization capabilities found across existing data science and machine-learning tools, while extending them through cross-platform integration, multimodal understanding, interactive comparisons, and intelligent discovery. The application will be designed with extensibility in mind, allowing additional dataset repositories, file formats, visualization techniques, analytical modules, and machine-learning capabilities to be integrated over time. Ultimately, the goal is to create a comprehensive environment where researchers, machine-learning engineers, data scientists, and students can discover virtually any supported dataset, understand its structure and characteristics, inspect its contents through rich interactive visualizations, compare it with other datasets, investigate its relationships with models and research, and make more informed decisions about how the data can be used in machine-learning and deep-learning applications, all without having to move between multiple specialized platforms and tools.

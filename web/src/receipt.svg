@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 236">
+<rect width="360" height="236" fill="#eadfcf"/>
+<path fill="#d8c9b8" d="M0 216L360 10v226H0z"/>
+<rect x="51" y="18" width="258" height="200" rx="10" fill="white"/>
+<g font-family="Arial,sans-serif" fill="#233241">
+<text x="74" y="51" font-weight="bold" font-size="17">Order summary</text>
+<path stroke="#e6e7ed" d="M74 65H286M74 145H286"/>
+<g font-size="14"><text x="74" y="94">Subtotal</text><text x="74" y="123">Shipping</text>
+<text x="286" y="94" text-anchor="end">$48.00</text><text x="286" y="123" text-anchor="end">Free</text></g>
+<g font-size="17" font-weight="bold"><text x="74" y="178">Total</text>
+<text x="286" y="178" text-anchor="end">$48.00</text></g></g></svg>

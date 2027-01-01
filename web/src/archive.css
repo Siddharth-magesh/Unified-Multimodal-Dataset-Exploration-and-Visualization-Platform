@@ -1,0 +1,19 @@
+.archive_list { margin-bottom: 20px; }
+.archive_list h2 { display: flex; align-items: center; gap: 8px; }
+.archive_list h2 svg { color: var(--accent); width: 20px; }
+.archive_list .file_controls { padding-bottom: 6px; }
+.archive_list td:nth-child(2) span { display: block; margin-top: 4px; }
+.archive_pages {
+  display: flex; align-items: center; gap: 6px; padding: 0 22px 8px;
+  font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums;
+}
+.archive_pages span { margin-right: auto; }
+.archive_pages button { min-width: 40px; min-height: 40px; color: var(--accent); border-radius: 8px; }
+.archive_pages button:hover:enabled { background: var(--tint); }
+.archive_pages button:disabled { opacity: .38; cursor: default; }
+.archive_pages button svg { width: 18px; }
+@media (max-width: 760px) {
+  .archive_pages { padding: 0 14px 6px; }
+  .archive_pages button { min-height: 44px; min-width: 44px; }
+  .archive_list td:nth-child(2) span { font-size: 11px; }
+}

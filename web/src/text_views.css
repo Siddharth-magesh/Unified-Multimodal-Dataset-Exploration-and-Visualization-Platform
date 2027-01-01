@@ -1,0 +1,51 @@
+.line_reader { overflow: auto; max-height: 610px; border-top: 1px solid var(--line); }
+.source_line { display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: start; }
+.source_line:hover, .source_line:focus-within { background: #f5f8fb; }
+.source_line button {
+  font-size: 13px; color: var(--accent); padding: 10px 13px 10px 0; justify-content: end;
+  align-self: stretch; align-items: start; min-height: 44px; line-height: 24px; border-right: 1px solid var(--line);
+}
+.source_line button:focus-visible { outline-offset: -3px; }
+.source_line span, .dialog_body .full_line {
+  font-size: 15px; line-height: 24px; white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 4; color: var(--ink);
+}
+.source_line span { padding: 10px 18px; max-width: 84ch; }
+.source_line em { color: var(--muted); font-size: 13px; }
+.whitespace summary { padding: 10px 0; color: var(--accent); cursor: pointer; }
+.file_controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 16px 22px; }
+.file_controls span, .partial_list { color: var(--muted); font-size: 13px; }
+.partial_list { padding: 0 22px 16px; line-height: 1.6; }
+.file_controls .search { margin-left: auto; }
+.file_controls select { min-height: 36px; border: 1px solid var(--line); background: white; border-radius: 8px;
+  padding-inline: 10px; font-size: 13px; }
+.file_list :is(td, th) { padding: 12px 22px; overflow-wrap: anywhere; }
+.file_list :is(td, th):last-child { width: clamp(130px, 30%, 220px); text-align: right; }
+.dataset_heading h1, .live_notice, .chart_heading .unit { overflow-wrap: anywhere; }
+.file_overview { margin: -8px 0 12px; }
+.file_overview summary { padding-block: 10px; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--accent); }
+.file_list tr:has(td:nth-child(3)) td:nth-child(2), .file_list tr:has(th:nth-child(3)) th:nth-child(2) {
+  width: 25%; text-align: right; font-variant-numeric: tabular-nums;
+}
+.file_list td span { font-size: 12px; color: var(--muted); }
+.file_list td strong { color: var(--accent); }
+.file_list .preview_file {
+  background: var(--tint); color: var(--accent); font-weight: 600; padding: 8px 12px;
+  border-radius: 7px; gap: 6px; min-height: 44px; margin-left: auto;
+}
+.preview_file svg { width: 15px; height: 15px; }
+.file_list .preview_file:hover { background: #dfeaff; }
+.live_notice .file_failure { font-weight: 600; color: var(--ink); }
+.live_records .parquet_table th button span { overflow-wrap: anywhere; white-space: normal; text-align: left; }
+@media (max-width: 760px) {
+  .file_controls { padding: 14px; gap: 10px; }
+  .file_controls select, .file_controls .search { width: 100%; min-height: 44px; }
+  .file_list :is(td, th) { padding-inline: 12px; }
+  .file_list :is(td, th):last-child { width: 43%; }
+  .partial_list { padding-inline: 14px; }
+  .file_list tr:has(:nth-child(3)) :is(td, th) { padding-inline: 6px; font-size: 12px; }
+  .file_list tr:has(:nth-child(3)) :is(td, th):last-child { width: 31%; }
+  .file_list .preview_file { padding-inline: 7px; }
+  .preview_file svg { display: none; }
+  .source_line { grid-template-columns: 44px minmax(0, 1fr); }
+  .source_line span { padding-inline: 12px; }
+}
